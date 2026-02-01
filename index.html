@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Nova Solutions</title>
+    <style>
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            color: #e2e8f0; /* Slate 200 */
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #38bdf8; /* Sky 400 */
+        }
+        p { font-size: 1.2rem; opacity: 0.8; }
+        .blink { animation: blinker 1s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        .status {
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #1e293b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Super Nova Solutions_</h1>
+    <p>IT Infrastructure & Automation</p>
+    
+    <div class="status">
+        [System Status]<br><br>
+        Deploying Infrastructure... <span class="blink">█</span>
+    </div>
+</body>
+</html>
