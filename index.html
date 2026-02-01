@@ -17,30 +17,75 @@
             margin: 0;
             text-align: center;
         }
+        
+        /* Efectul de cursor pentru titlu */
+        .typing-container {
+            display: inline-block;
+        }
+        
         h1 {
             font-size: 2.5rem;
             margin-bottom: 0.5rem;
             color: #38bdf8; /* Sky 400 */
+            display: inline-block;
+            border-right: 3px solid #38bdf8; /* Cursorul */
+            white-space: nowrap;
+            overflow: hidden;
+            animation: blink-caret 0.75s step-end infinite;
+            /* Lățimea va fi controlată de JS sau CSS animation, dar JS e mai sigur pentru lungimi variabile */
         }
-        p { font-size: 1.2rem; opacity: 0.8; }
+
+        /* Subtitlul */
+        p { 
+            font-size: 1.2rem; 
+            opacity: 0.8; 
+            margin-top: 0;
+        }
+
+        /* Status box-ul care ti-a placut */
         .blink { animation: blinker 1s linear infinite; }
         @keyframes blinker { 50% { opacity: 0; } }
+        @keyframes blink-caret { 50% { border-color: transparent; } }
+
         .status {
-            margin-top: 2rem;
+            margin-top: 3rem;
             padding: 1rem 2rem;
             border: 1px solid #334155;
             border-radius: 8px;
             background: #1e293b;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
 <body>
-    <h1>Super Nova Solutions_</h1>
-    <p>IT Infrastructure & Automation</p>
+    <div class="typing-container">
+        <!-- Titlul e gol initial, il umplem cu JS -->
+        <h1 id="typewriter"></h1>
+    </div>
+    
+    <p>IT Infrastructure, Automation & More</p>
     
     <div class="status">
         [System Status]<br><br>
         Deploying Infrastructure... <span class="blink">█</span>
     </div>
+
+    <script>
+        // Textul pe care vrei sa il "tastezi"
+        const textToType = "Super Nova Solutions_";
+        const typeSpeed = 100; // Viteza in milisecunde (mai mic = mai rapid)
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                document.getElementById("typewriter").innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, typeSpeed);
+            }
+        }
+
+        // Pornim animatia cand se incarca pagina
+        window.onload = typeWriter;
+    </script>
 </body>
 </html>
